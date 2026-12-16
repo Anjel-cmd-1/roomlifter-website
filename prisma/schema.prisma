@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id                 String   @id @default(cuid())
+  username           String   @unique
+  passwordHash       String
+  mustChangePassword Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+  createdAt          DateTime @default(now())
+}
+
+model HeroConfig {
+  id           String   @id @default("primary-hero")
+  headline     String
+  subheadline  String
+  primaryCta   String   @default("Book a Demo")
+  secondaryCta String   @default("Explore Features")
+  imageUrl     String   @default("/brand/hero-dashboard.svg")
+  imageAlt     String   @default("RoomLifter Hotel Management SaaS Operations Dashboard")
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteContent {
+  id           String   @id @default("site-config")
+  contactEmail String   @default("sales@roomlifter.com")
+  contactPhone String   @default("+1 (800) 555-0194")
+  address      String   @default("Enterprise Hospitality Technology Suite")
+  updatedAt    DateTime @updatedAt
+}
+
+model PricingPlan {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  description     String
+  monthlyPrice    Float?
+  annualPrice     Float?
+  billingNote     String   @default("per property / month")
+  includedModules String[]
+  keyFeatures     String[]
+  propertyFit     String   @default("Independent & mid-size properties")
+  isRecommended   Boolean  @default(false)
+  isPublished     Boolean  @default(true)
+  displayOrder    Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model PricingAddon {
+  id           String   @id @default(cuid())
+  name         String
+  description  String
+  monthlyPrice Float?
+  annualPrice  Float?
+  availability String   @default("Available on all plans")
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+}
+
+model ComparisonCategory {
+  id           String          @id @default(cuid())
+  name         String
+  displayOrder Int             @default(0)
+  rows         ComparisonRow[]
+}
+
+model ComparisonRow {
+  id           String             @id @default(cuid())
+  categoryId   String
+  category     ComparisonCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  featureName  String
+  description  String?
+  planValues   Json
+  displayOrder Int                @default(0)
+}
+
+model CalculatorConfig {
+  id                String  @id @default("default-calc")
+  isEnabled         Boolean @default(true)
+  baseIncludedRooms Int     @default(20)
+  extraRoomMonthly  Float   @default(0)
+}
+
+model Inquiry {
+  id            String   @id @default(cuid())
+  type          String
+  fullName      String
+  email         String
+  phone         String?
+  hotelName     String?
+  propertyType  String?
+  roomCount     Int?
+  location      String?
+  modules       String[]
+  preferredTime String?
+  subject       String?
+  message       String?
+  status        String   @default("NEW")
+  internalNotes String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  coverAlt    String?
+  category    String   @default("Hotel Operations")
+  isPublished Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

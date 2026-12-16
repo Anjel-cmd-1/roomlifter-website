@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rl-navy: #0E2D5E;
+  --rl-blue: #12558B;
+  --rl-purple: #4A2A8A;
+  --rl-deep-purple: #2D1165;
+  --rl-gold: #F3B639;
+  --rl-champagne: #F7D481;
+  --rl-slate: #45495E;
+  --rl-silver: #E0E3E7;
+  --rl-soft-white: #F7F8FC;
+  --rl-white: #FFFFFF;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
