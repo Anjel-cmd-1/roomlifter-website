@@ -4,6 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FEATURES_DATA } from "@/lib/catalog";
 import { FrontDeskWalkthrough } from "@/components/marketing/FrontDeskWalkthrough";
+import { HousekeepingWalkthrough } from "@/components/marketing/HousekeepingWalkthrough";
+import { HousekeepingDetails } from "@/components/marketing/HousekeepingDetails";
+import { NightAuditWalkthrough } from "@/components/marketing/NightAuditWalkthrough";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,7 +19,7 @@ import {
   MessageSquare,
   Monitor,
   ShieldCheck,
-  Sparkles,
+  Sparkles, 
   Star,
   Users,
   BedDouble,
@@ -203,7 +206,8 @@ export default async function FeatureDetailPage({
 }) {
   const { slug } = await params;
 
-  const feature = FEATURES_DATA.find((item) => item.slug === slug);
+  const resolvedSlug = slug === "multi-property" ? "multi-property-crs" : slug;
+  const feature = FEATURES_DATA.find((item) => item.slug === resolvedSlug);
 
   if (!feature) notFound();
 
@@ -327,7 +331,15 @@ export default async function FeatureDetailPage({
               <div className="bg-[#F7F8FC] p-2 dark:bg-[#081A38] sm:p-5 lg:p-7">
                 <div className="overflow-hidden rounded-lg border border-[#E0E3E7] bg-white shadow-sm dark:border-white/10 dark:bg-[#0E2D5E]">
                   <img
-                    src="/brand/hero-dashboard.png"
+                    src={
+                      feature.slug === "housekeeping" || feature.slug === "housekeeping-app"
+                        ? "/brand/housekeeping-dashboard.jpg"
+                        : feature.slug === "night-audit-reports"
+                          ? "/brand/night-audit-dashboard.png"
+                          : feature.slug === "multi-property-crs" || feature.slug === "multi-property"
+                            ? "/brand/multi-property-dashboard.jpg"
+                            : "/brand/hero-dashboard.png"
+                    }
                     alt={`${feature.title} software interface preview`}
                     className="block h-auto w-full object-contain"
                   />
@@ -548,7 +560,12 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
-      
+      {(feature.slug === "housekeeping" || feature.slug === "housekeeping-app") && (
+        <HousekeepingWalkthrough />
+      )}
+
+      {feature.slug === "night-audit-reports" && <NightAuditWalkthrough />}
+
       {/* =====================================================
           RELATED MODULES
       ====================================================== */}
@@ -658,6 +675,9 @@ export default async function FeatureDetailPage({
         </div>
       </section>
 
+      {(feature.slug === "housekeeping" || feature.slug === "housekeeping-app") && (
+        <HousekeepingDetails />
+      )}
     </main>
   );
 }
