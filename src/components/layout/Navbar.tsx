@@ -42,9 +42,9 @@ const FEATURE_COLUMNS = [
     heading: "FOOD & DINING",
     items: [
       { label: "FoodPOS", href: "/features/foodpos", desc: "Outlet billing with instant room-folio posting", icon: UtensilsCrossed },
-      { label: "Multi-Kitchen KOT", href: "/features/multi-kitchen-kot", desc: "Station-routed kitchen order tickets & prep queues", icon: ChefHat },
-      { label: "In-Room Dining", href: "/features/in-room-dining", desc: "Contactless room-service ordering by table or room", icon: QrCode },
-      { label: "Recipe & Inventory", href: "/features/recipe-inventory", desc: "Ingredient costing, stock deductions & par alerts", icon: PackageSearch },
+      { label: "Multi-Kitchen KOT", href: "/features/foodpos#kot", desc: "Station-routed kitchen order tickets & prep queues", icon: ChefHat },
+      { label: "In-Room Dining", href: "/features/foodpos#qr-dining", desc: "Contactless room-service ordering by table or room", icon: QrCode },
+      { label: "Recipe & Inventory", href: "/features/foodpos#inventory", desc: "Ingredient costing, stock deductions & par alerts", icon: PackageSearch },
     ],
   },
   {

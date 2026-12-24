@@ -1,12 +1,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { FEATURES_DATA } from "@/lib/catalog";
 import { FrontDeskWalkthrough } from "@/components/marketing/FrontDeskWalkthrough";
 import { HousekeepingWalkthrough } from "@/components/marketing/HousekeepingWalkthrough";
 import { HousekeepingDetails } from "@/components/marketing/HousekeepingDetails";
 import { NightAuditWalkthrough } from "@/components/marketing/NightAuditWalkthrough";
+import { MultiPropertyWalkthrough } from "@/components/marketing/MultiPropertyWalkthrough";
+import { FoodPosWalkthrough } from "@/components/marketing/FoodPosWalkthrough";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -206,7 +208,22 @@ export default async function FeatureDetailPage({
 }) {
   const { slug } = await params;
 
-  const resolvedSlug = slug === "multi-property" ? "multi-property-crs" : slug;
+  if (slug === "multi-kitchen-kot") {
+    redirect("/features/foodpos#kot");
+  }
+  if (slug === "in-room-dining" || slug === "in-room-qr-dining") {
+    redirect("/features/foodpos#qr-dining");
+  }
+  if (slug === "recipe-inventory") {
+    redirect("/features/foodpos#inventory");
+  }
+
+  const resolvedSlug =
+    slug === "multi-property"
+      ? "multi-property-crs"
+      : slug === "foodpos"
+        ? "native-foodpos"
+        : slug;
   const feature = FEATURES_DATA.find((item) => item.slug === resolvedSlug);
 
   if (!feature) notFound();
@@ -338,7 +355,9 @@ export default async function FeatureDetailPage({
                           ? "/brand/night-audit-dashboard.png"
                           : feature.slug === "multi-property-crs" || feature.slug === "multi-property"
                             ? "/brand/multi-property-dashboard.jpg"
-                            : "/brand/hero-dashboard.png"
+                            : feature.slug === "native-foodpos" || feature.slug === "foodpos"
+                              ? "/brand/foodpos-hero.jpg"
+                              : "/brand/hero-dashboard.png"
                     }
                     alt={`${feature.title} software interface preview`}
                     className="block h-auto w-full object-contain"
@@ -565,6 +584,14 @@ export default async function FeatureDetailPage({
       )}
 
       {feature.slug === "night-audit-reports" && <NightAuditWalkthrough />}
+
+      {(feature.slug === "multi-property-crs" || feature.slug === "multi-property") && (
+        <MultiPropertyWalkthrough />
+      )}
+
+      {(feature.slug === "native-foodpos" || feature.slug === "foodpos") && (
+        <FoodPosWalkthrough />
+      )}
 
       {/* =====================================================
           RELATED MODULES

@@ -21,9 +21,9 @@ export function Footer() {
               <li><Link href="/features/night-audit-reports" className="hover:text-white">Night Audit &amp; Reports</Link></li>
               <li><Link href="/features/multi-property-crs" className="hover:text-white">Multi-Property CRS</Link></li>
               <li><Link href="/features/native-foodpos" className="hover:text-white">Native FoodPOS</Link></li>
-              <li><Link href="/features/multi-kitchen-kot" className="hover:text-white">Multi-Kitchen KOT</Link></li>
-              <li><Link href="/features/in-room-dining" className="hover:text-white">In-Room Dining</Link></li>
-              <li><Link href="/features/recipe-inventory" className="hover:text-white">Recipe &amp; Inventory</Link></li>
+              <li><Link href="/features/foodpos#kot" className="hover:text-white">Multi-Kitchen KOT</Link></li>
+              <li><Link href="/features/foodpos#qr-dining" className="hover:text-white">In-Room Dining</Link></li>
+              <li><Link href="/features/foodpos#inventory" className="hover:text-white">Recipe &amp; Inventory</Link></li>
               <li><Link href="/features/direct-booking-engine" className="hover:text-white">Direct Booking Engine</Link></li>
             </ul>
           </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { FEATURES_DATA, INDUSTRIES_DATA } from "@/lib/catalog";
 import { HeroSection } from "@/components/marketing/HeroSection";
+import { PricingSection } from "@/components/pricing/PricingSection";
 import {
   ArrowRight,
   CheckCircle2,
@@ -62,6 +63,9 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* PRICING SECTION */}
+      <PricingSection />
 
       {/* 3. HOTEL MANAGEMENT CHALLENGES */}
       <section className="bg-white py-20 dark:bg-[#081A38]">
