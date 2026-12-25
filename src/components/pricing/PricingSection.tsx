@@ -67,11 +67,10 @@ export function PricingSection() {
                   key={tier.id}
                   type="button"
                   onClick={() => setSelectedTier(tier.id)}
-                  className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                    isSelected
-                      ? "border-[#0E2D5E] bg-[#0E2D5E] text-white shadow-sm dark:border-[#F3B639] dark:bg-[#F3B639] dark:text-[#0E2D5E]"
-                      : "border-[#E0E3E7] bg-white text-[#0E2D5E] hover:border-[#12558B] dark:border-white/15 dark:bg-[#0E2D5E] dark:text-white dark:hover:border-[#F3B639]/60"
-                  }`}
+                  className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${isSelected
+                    ? "border-[#0E2D5E] bg-[#0E2D5E] text-white shadow-sm dark:border-[#F3B639] dark:bg-[#F3B639] dark:text-[#0E2D5E]"
+                    : "border-[#E0E3E7] bg-white text-[#0E2D5E] hover:border-[#12558B] dark:border-white/15 dark:bg-[#0E2D5E] dark:text-white dark:hover:border-[#F3B639]/60"
+                    }`}
                 >
                   {tier.label}
                 </button>
@@ -122,11 +121,10 @@ export function PricingSection() {
                   key={cycle.id}
                   type="button"
                   onClick={() => setSelectedCycle(cycle.id)}
-                  className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                    isSelected
-                      ? "bg-[#12558B] text-white shadow-sm dark:bg-[#F3B639] dark:text-[#0E2D5E]"
-                      : "text-[#0E2D5E] hover:bg-[#F7F8FC] dark:text-white dark:hover:bg-white/10"
-                  }`}
+                  className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${isSelected
+                    ? "bg-[#12558B] text-white shadow-sm dark:bg-[#F3B639] dark:text-[#0E2D5E]"
+                    : "text-[#0E2D5E] hover:bg-[#F7F8FC] dark:text-white dark:hover:bg-white/10"
+                    }`}
                 >
                   {cycle.badge && (
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#F3B639] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#0E2D5E] shadow-sm">
@@ -135,11 +133,10 @@ export function PricingSection() {
                   )}
                   <span>{cycle.label}</span>{" "}
                   <span
-                    className={`font-bold ${
-                      isSelected
-                        ? "text-[#F7D481] dark:text-[#0E2D5E]"
-                        : "text-[#12558B] dark:text-[#F3B639]"
-                    }`}
+                    className={`font-bold ${isSelected
+                      ? "text-[#F7D481] dark:text-[#0E2D5E]"
+                      : "text-[#12558B] dark:text-[#F3B639]"
+                      }`}
                   >
                     {cycle.discountLabel}
                   </span>
@@ -150,95 +147,114 @@ export function PricingSection() {
         </div>
 
         {/* Dynamic Pricing Summary Card */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#E0E3E7] bg-white shadow-lg transition-all duration-200 dark:border-white/15 dark:bg-[#0E2D5E]">
-          {/* Card Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0E2D5E] px-6 py-4 text-white dark:bg-[#081A38] sm:px-8">
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#F7D481]">
-                {calc.tier.category}
-              </div>
-              <div className="mt-0.5 text-lg font-bold sm:text-xl">
-                {selectedTier === "101+" ? `${calc.effectiveRooms} Rooms` : calc.tier.label} •{" "}
-                {calc.cycle.label} Plan
-              </div>
-            </div>
-            <span className="rounded-full bg-[#F3B639] px-3.5 py-1 text-xs font-bold text-[#0E2D5E]">
-              You Save {formatINR(calc.savings)}
-            </span>
-          </div>
+        <div className="relative mt-16 sm:mt-20">
+          {/* Thin Green & White Candy-Cane Border Wrapper */}
+          <div
+            className="relative rounded-[28px] p-[7px] shadow-[0_18px_45px_rgba(14,45,94,0.16)] sm:p-[8px] dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(-45deg, #0b7a1f 0px, #0b7a1f 14px, #ffffff 14px, #ffffff 28px)",
+            }}
+          >
+            {/* Exact Extracted Snow Cap Sitting Along Top Edge */}
+            <img
+              src="/promo/pricing-snow-cap.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 -right-2 -top-[28px] z-20 h-auto w-[calc(100%+1rem)] max-w-none select-none object-contain drop-shadow-[0_4px_8px_rgba(14,45,94,0.18)] sm:-left-2.5 sm:-right-2.5 sm:-top-[46px] sm:w-[calc(100%+1.25rem)]"
+            />
 
-          {/* Card Body */}
-          <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-            {/* Left: Price & Breakdown */}
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#45495E] dark:text-[#E0E3E7]">
-                <span>Standard Rate:</span>
-                <span className="line-through">{formatINR(calc.standardMonthly)}/mo</span>
-                <span className="rounded-full bg-[#12558B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#12558B] dark:bg-[#F3B639]/20 dark:text-[#F3B639]">
-                  {calc.cycle.discountLabel}
-                </span>
-              </div>
-
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-extrabold tracking-tight text-[#12558B] dark:text-[#F3B639] sm:text-5xl">
-                  {formatINR(calc.discountedMonthly)}
-                </span>
-                <span className="text-sm font-medium text-[#45495E] dark:text-[#E0E3E7]">
-                  / month
-                </span>
-              </div>
-
-              <div className="mt-6 space-y-2 border-t border-[#E0E3E7] pt-4 text-xs dark:border-white/15 sm:text-sm">
-                <div className="flex justify-between text-[#45495E] dark:text-[#E0E3E7]">
-                  <span>Upfront Total ({calc.cycle.months} months, excl. GST):</span>
-                  <span className="font-semibold text-[#0E2D5E] dark:text-white">
-                    {formatINR(calc.planSubtotal)}
-                  </span>
+            <div className="overflow-hidden rounded-[21px] bg-white transition-all duration-200 dark:bg-[#0E2D5E]">
+              {/* Card Header (Red) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#C41E2A] px-6 pb-4 pt-8 text-white dark:bg-[#9E1822] sm:px-8 sm:pb-5 sm:pt-11">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#F7D481]">
+                  {calc.tier.category}
                 </div>
-                <div className="flex justify-between text-[#45495E] dark:text-[#E0E3E7]">
-                  <span>GST (18%):</span>
-                  <span className="font-semibold text-[#0E2D5E] dark:text-white">
-                    {formatINR(calc.gst)}
-                  </span>
-                </div>
-                <div className="flex justify-between pt-1 text-sm font-bold text-[#0E2D5E] dark:text-white sm:text-base">
-                  <span>Total Payable (incl. 18% GST):</span>
-                  <span>{formatINR(calc.finalPayable)}</span>
+                <div className="mt-0.5 text-lg font-bold sm:text-xl">
+                  {selectedTier === "101+" ? `${calc.effectiveRooms} Rooms` : calc.tier.label} •{" "}
+                  {calc.cycle.label} Plan
                 </div>
               </div>
+              <span className="rounded-full bg-[#F3B639] px-3.5 py-1 text-xs font-bold text-[#0E2D5E]">
+                You Save {formatINR(calc.savings)}
+              </span>
             </div>
 
-            {/* Right: Free Features & CTAs */}
-            <div className="space-y-3 lg:col-span-5">
-              <div className="flex items-center gap-3 rounded-xl border border-[#12558B]/20 bg-[#12558B]/5 px-4 py-3 text-xs font-bold text-[#0E2D5E] dark:border-white/15 dark:bg-white/5 dark:text-white sm:text-sm">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#12558B] text-white dark:bg-[#F3B639] dark:text-[#0E2D5E]">
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-                <span>Direct Booking Engine — FREE Forever</span>
+            {/* Card Body */}
+            <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+              {/* Left: Price & Breakdown */}
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#45495E] dark:text-[#E0E3E7]">
+                  <span>Standard Rate:</span>
+                  <span className="line-through">{formatINR(calc.standardMonthly)}/mo</span>
+                  <span className="rounded-full bg-[#12558B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#12558B] dark:bg-[#F3B639]/20 dark:text-[#F3B639]">
+                    {calc.cycle.discountLabel}
+                  </span>
+                </div>
+
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="text-4xl font-extrabold tracking-tight text-[#12558B] dark:text-[#F3B639] sm:text-5xl">
+                    {formatINR(calc.discountedMonthly)}
+                  </span>
+                  <span className="text-sm font-medium text-[#45495E] dark:text-[#E0E3E7]">
+                    / month
+                  </span>
+                </div>
+
+                <div className="mt-6 space-y-2 border-t border-[#E0E3E7] pt-4 text-xs dark:border-white/15 sm:text-sm">
+                  <div className="flex justify-between text-[#45495E] dark:text-[#E0E3E7]">
+                    <span>Upfront Total ({calc.cycle.months} months, excl. GST):</span>
+                    <span className="font-semibold text-[#0E2D5E] dark:text-white">
+                      {formatINR(calc.planSubtotal)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[#45495E] dark:text-[#E0E3E7]">
+                    <span>GST (18%):</span>
+                    <span className="font-semibold text-[#0E2D5E] dark:text-white">
+                      {formatINR(calc.gst)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between pt-1 text-sm font-bold text-[#0E2D5E] dark:text-white sm:text-base">
+                    <span>Total Payable (incl. 18% GST):</span>
+                    <span>{formatINR(calc.finalPayable)}</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#12558B]/20 bg-[#12558B]/5 px-4 py-3 text-xs font-bold text-[#0E2D5E] dark:border-white/15 dark:bg-white/5 dark:text-white sm:text-sm">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#12558B] text-white dark:bg-[#F3B639] dark:text-[#0E2D5E]">
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-                <span>Restaurant POS Module — FREE Forever</span>
-              </div>
+              {/* Right: Free Features & CTAs */}
+              <div className="space-y-3 lg:col-span-5">
+                <div className="flex items-center gap-3 rounded-xl border border-[#12558B]/20 bg-[#12558B]/5 px-4 py-3 text-xs font-bold text-[#0E2D5E] dark:border-white/15 dark:bg-white/5 dark:text-white sm:text-sm">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#12558B] text-white dark:bg-[#F3B639] dark:text-[#0E2D5E]">
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  <span>Direct Booking Engine — FREE Forever</span>
+                </div>
 
-              <div className="pt-2 space-y-2.5">
-                <Link
-                  href="/book-demo"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F3B639] px-5 py-3 text-sm font-bold text-[#0E2D5E] shadow-sm transition hover:bg-[#F7D481]"
-                >
-                  Start Free Trial
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-[#E0E3E7] bg-white px-5 py-3 text-sm font-semibold text-[#0E2D5E] transition hover:bg-[#F7F8FC] dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                >
-                  Get Instant Quote
-                </Link>
+                <div className="flex items-center gap-3 rounded-xl border border-[#12558B]/20 bg-[#12558B]/5 px-4 py-3 text-xs font-bold text-[#0E2D5E] dark:border-white/15 dark:bg-white/5 dark:text-white sm:text-sm">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#12558B] text-white dark:bg-[#F3B639] dark:text-[#0E2D5E]">
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  <span>Restaurant POS Module — FREE Forever</span>
+                </div>
+
+                <div className="pt-2 space-y-2.5">
+                  <Link
+                    href="/book-demo"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F3B639] px-5 py-3 text-sm font-bold text-[#0E2D5E] shadow-sm transition hover:bg-[#F7D481]"
+                  >
+                    Start Free Trial
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex w-full items-center justify-center rounded-xl border border-[#E0E3E7] bg-white px-5 py-3 text-sm font-semibold text-[#0E2D5E] transition hover:bg-[#F7F8FC] dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                  >
+                    Get Instant Quote
+                  </Link>
+                </div>
               </div>
+            </div>
             </div>
           </div>
         </div>
@@ -283,11 +299,10 @@ export function PricingSection() {
                       return (
                         <tr
                           key={tier.id}
-                          className={`transition ${
-                            isRowSelected
-                              ? "bg-[#12558B]/5 dark:bg-white/10"
-                              : "hover:bg-[#F7F8FC] dark:hover:bg-white/5"
-                          }`}
+                          className={`transition ${isRowSelected
+                            ? "bg-[#12558B]/5 dark:bg-white/10"
+                            : "hover:bg-[#F7F8FC] dark:hover:bg-white/5"
+                            }`}
                         >
                           <td className="px-5 py-3.5 font-bold text-[#0E2D5E] dark:text-white">
                             {tier.label}

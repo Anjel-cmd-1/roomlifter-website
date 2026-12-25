@@ -300,8 +300,25 @@ export function PricingPageClient() {
         </div>
 
         {/* FEATURED SELECTED PLAN CARD */}
-        <div className="overflow-hidden rounded-2xl border-2 border-[#12558B]/30 bg-white shadow-lg dark:border-[#F3B639]/40 dark:bg-[#0E2D5E]">
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0E2D5E] px-6 py-4 text-white dark:bg-[#081A38] sm:px-8">
+        <div className="relative pt-10 sm:pt-14">
+          {/* Thin Green & White Candy-Cane Border Wrapper */}
+          <div
+            className="relative rounded-[28px] p-[7px] shadow-[0_18px_45px_rgba(14,45,94,0.16)] sm:p-[8px] dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(-45deg, #0b7a1f 0px, #0b7a1f 14px, #ffffff 14px, #ffffff 28px)",
+            }}
+          >
+            {/* Exact Extracted Snow Cap Sitting Along Top Edge */}
+            <img
+              src="/promo/pricing-snow-cap.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 -right-2 -top-[28px] z-20 h-auto w-[calc(100%+1rem)] max-w-none select-none object-contain drop-shadow-[0_4px_8px_rgba(14,45,94,0.18)] sm:-left-2.5 sm:-right-2.5 sm:-top-[54px] sm:w-[calc(100%+1.25rem)]"
+            />
+
+            <div className="overflow-hidden rounded-[21px] bg-white transition-all duration-200 dark:bg-[#0E2D5E]">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#C41E2A] px-6 pb-4 pt-8 text-white dark:bg-[#9E1822] sm:px-8 sm:pb-5 sm:pt-12">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#F7D481]">
                 {activeCalc.tier.category}
@@ -393,6 +410,8 @@ export function PricingPageClient() {
               </div>
             </div>
           </div>
+          </div>
+        </div>
         </div>
 
         {/* ALL 5 TIER QUICK-SELECT CARDS */}
