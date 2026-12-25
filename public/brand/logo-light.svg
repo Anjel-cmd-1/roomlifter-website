@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" fill="none">
-  <rect x="2" y="4" width="32" height="32" rx="8" fill="#0E2D5E"/>
-  <path d="M11 26V14H18.5C21.2 14 23 15.6 23 18.1C23 20.1 21.8 21.5 19.8 22L23.5 26H19.8L16.5 22.3H14.2V26H11ZM14.2 19.7H18.2C19.3 19.7 20 19.1 20 18.1C20 17.1 19.3 16.5 18.2 16.5H14.2V19.7Z" fill="#F3B639"/>
-  <text x="44" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0E2D5E">Room<tspan fill="#12558B">Lifter</tspan></text>
-</svg>
