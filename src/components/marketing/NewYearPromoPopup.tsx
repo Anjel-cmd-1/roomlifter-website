@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { RealisticFireworks } from "@/components/marketing/RealisticFireworks";
 
 const STORAGE_KEY = "rl_new_year_2027_dismissed";
 
@@ -75,34 +76,10 @@ export function NewYearPromoPopup() {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
           onClick={handleClose}
         >
-          {/* Animated Fireworks in all 4 corners (staggered) BEHIND poster, ABOVE dark overlay */}
-          <img
-            src="/promo/firework-2.png"
-            alt=""
-            aria-hidden="true"
-            style={{ animationDelay: "0s" }}
-            className="animate-rl-firework-burst pointer-events-none absolute -left-10 -top-10 z-[101] h-72 w-72 select-none object-contain mix-blend-screen sm:-left-8 sm:-top-8 sm:h-96 sm:w-96 lg:-left-10 lg:-top-10 lg:h-[32rem] lg:w-[32rem]"
-          />
-          <img
-            src="/promo/firework-2.png"
-            alt=""
-            aria-hidden="true"
-            style={{ animationDelay: "0.8s" }}
-            className="animate-rl-firework-burst pointer-events-none absolute -right-8 -top-4 z-[101] h-52 w-52 select-none object-contain mix-blend-screen sm:right-2 sm:top-2 sm:h-72 sm:w-72 lg:right-6 lg:top-2 lg:h-80 lg:w-80"
-          />
-          <img
-            src="/promo/firework-2.png"
-            alt=""
-            aria-hidden="true"
-            style={{ animationDelay: "1.6s" }}
-            className="animate-rl-firework-burst pointer-events-none absolute -bottom-8 -left-8 z-[101] h-52 w-52 select-none object-contain mix-blend-screen sm:bottom-6 sm:left-2 sm:h-72 sm:w-72 lg:bottom-8 lg:left-6 lg:h-80 lg:w-80"
-          />
-          <img
-            src="/promo/firework-2.png"
-            alt=""
-            aria-hidden="true"
-            style={{ animationDelay: "2.4s" }}
-            className="animate-rl-firework-burst pointer-events-none absolute -bottom-16 -right-4 z-[101] h-72 w-72 select-none object-contain mix-blend-screen sm:-bottom-16 sm:right-2 sm:h-96 sm:w-96 lg:-bottom-20 lg:right-2 lg:h-[30rem] lg:w-[30rem]"
+          {/* Realistic Physics-Based Canvas Fireworks BEHIND poster, ABOVE dark overlay */}
+          <RealisticFireworks
+            variant="fullscreen"
+            className="absolute inset-0 z-[101] h-full w-full"
           />
 
           {/* Centered Poster Container */}
@@ -156,36 +133,10 @@ export function NewYearPromoPopup() {
               New Year Special Offer
             </span>
 
-            {/* Fireworks positioned OUTSIDE the gift bag */}
-            <img
-              src="/promo/firework-2.png"
-              alt=""
-              aria-hidden="true"
-              style={{ animationDelay: "0s" }}
-              className="animate-rl-firework-burst pointer-events-none absolute -left-14 -top-12 z-0 h-20 w-20 select-none object-contain dark:mix-blend-screen sm:-left-16 sm:-top-14 sm:h-24 sm:w-24"
-            />
-            <div className="pointer-events-none absolute -top-16 left-1/2 z-0 h-16 w-16 -translate-x-1/2 sm:-top-20 sm:h-20 sm:w-20">
-              <img
-                src="/promo/firework-2.png"
-                alt=""
-                aria-hidden="true"
-                style={{ animationDelay: "0.6s" }}
-                className="animate-rl-firework-burst h-full w-full select-none object-contain dark:mix-blend-screen"
-              />
-            </div>
-            <img
-              src="/promo/firework-2.png"
-              alt=""
-              aria-hidden="true"
-              style={{ animationDelay: "1.2s" }}
-              className="animate-rl-firework-burst pointer-events-none absolute -right-10 -top-14 z-0 h-16 w-16 select-none object-contain dark:mix-blend-screen sm:-right-10 sm:-top-16 sm:h-20 sm:w-20"
-            />
-            <img
-              src="/promo/firework-2.png"
-              alt=""
-              aria-hidden="true"
-              style={{ animationDelay: "2.1s" }}
-              className="animate-rl-firework-burst pointer-events-none absolute -bottom-6 -left-14 z-0 h-16 w-16 select-none object-contain dark:mix-blend-screen sm:-left-16 sm:h-20 sm:w-20"
+            {/* Realistic Mini Canvas Fireworks radiating around the outside of the gift bag */}
+            <RealisticFireworks
+              variant="mini"
+              className="absolute -bottom-6 -left-14 -right-10 -top-16 z-0 h-[190px] w-[190px] sm:-left-16 sm:-right-12 sm:-top-20 sm:h-[220px] sm:w-[220px]"
             />
 
             {/* Floating Gift Button */}

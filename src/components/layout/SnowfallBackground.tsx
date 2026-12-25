@@ -37,7 +37,7 @@ export function SnowfallBackground() {
     >
       <Snowfall
         images={snowflakeImages}
-        snowflakeCount={55}
+        snowflakeCount={30}
         radius={[9, 19]}
         speed={[0.5, 1.7]}
         wind={[-0.3, 0.8]}

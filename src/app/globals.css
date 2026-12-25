@@ -74,6 +74,81 @@ body {
   animation: rl-firework-burst 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+@keyframes rl-fw-outer {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  58% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes rl-fw-inner {
+  0%, 6% {
+    opacity: 0;
+    transform: scale(0.08) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.55) rotate(6deg);
+  }
+  64% {
+    opacity: 0.85;
+    transform: scale(0.95) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08) rotate(15deg);
+  }
+}
+
+@keyframes rl-fw-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  26% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.animate-rl-fw-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rl-fw-outer 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-rl-fw-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rl-fw-inner 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-rl-fw-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rl-fw-flash 2.8s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
