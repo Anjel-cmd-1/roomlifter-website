@@ -127,11 +127,11 @@ export const FEATURES_DATA: FeatureItem[] = [
   },
   {
     slug: "native-foodpos",
-    title: "Native FoodPOS",
+    title: "POS",
     category: "FOOD & DINING",
     shortDesc: "Hospitality-built restaurant and outlet POS with direct room folio posting.",
     overview:
-      "Designed specifically for hotel restaurants, cafes, bars, and poolside outlets. Native FoodPOS connects directly to your hotel guest directory so servers can verify resident guests and post bills straight to room folios.",
+      "Designed specifically for hotel restaurants, cafes, bars, and poolside outlets. POS connects directly to your hotel guest directory so servers can verify resident guests and post bills straight to room folios.",
     capabilities: [
       "Table layout management, split bills, and course-wise ordering",
       "Instant resident guest lookup and verified room-folio posting",

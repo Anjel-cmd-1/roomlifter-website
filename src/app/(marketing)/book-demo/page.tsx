@@ -97,11 +97,6 @@ export default function BookDemoPage() {
     if (submitting) return;
     setError(null);
 
-    if (form.modules.length === 0) {
-      setError("Please select at least one RoomLifter software module.");
-      return;
-    }
-
     setSubmitting(true);
     try {
       const res = await fetch("/api/public/inquiries", {
@@ -226,10 +221,9 @@ export default function BookDemoPage() {
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div>
                       <label className="mb-1.5 block text-sm font-medium text-[#0E2D5E] dark:text-white">
-                        Property Type <span className="text-red-600">*</span>
+                        Property Type
                       </label>
                       <select
-                        required
                         value={form.propertyType}
                         onChange={(e) => setForm({ ...form, propertyType: e.target.value })}
                         className="w-full rounded-lg border border-[#E0E3E7] bg-white px-3 py-2.5 text-sm text-[#0E2D5E] focus:border-[#12558B] focus:outline-none dark:border-white/20 dark:bg-[#081A38] dark:text-white"
@@ -243,10 +237,9 @@ export default function BookDemoPage() {
 
                     <div>
                       <label className="mb-1.5 block text-sm font-medium text-[#0E2D5E] dark:text-white">
-                        Total Rooms <span className="text-red-600">*</span>
+                        Total Rooms
                       </label>
                       <input
-                        required
                         type="number"
                         min={1}
                         value={form.roomCount}
@@ -266,31 +259,6 @@ export default function BookDemoPage() {
                         onChange={(e) => setForm({ ...form, location: e.target.value })}
                         className="w-full rounded-lg border border-[#E0E3E7] bg-white px-3.5 py-2.5 text-sm text-[#0E2D5E] focus:border-[#12558B] focus:outline-none dark:border-white/20 dark:bg-[#081A38] dark:text-white"
                       />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#0E2D5E] dark:text-white">
-                      Interested Software Solution <span className="text-red-600">*</span>
-                    </label>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                      {SOFTWARE_SOLUTIONS.map((mod) => {
-                        const active = form.modules.includes(mod);
-                        return (
-                          <button
-                            type="button"
-                            key={mod}
-                            onClick={() => toggleModule(mod)}
-                            className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition ${
-                              active
-                                ? "border-[#12558B] bg-[#12558B]/10 text-[#0E2D5E] dark:border-[#F3B639] dark:bg-[#F3B639]/15 dark:text-white"
-                                : "border-[#E0E3E7] text-[#45495E] hover:bg-[#F7F8FC] dark:border-white/15 dark:text-[#E0E3E7] dark:hover:bg-white/5"
-                            }`}
-                          >
-                            {mod}
-                          </button>
-                        );
-                      })}
                     </div>
                   </div>
 

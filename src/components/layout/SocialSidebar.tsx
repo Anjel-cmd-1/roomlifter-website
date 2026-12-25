@@ -19,7 +19,7 @@ const SOCIAL_ITEMS: SocialItem[] = [
     id: "facebook",
     name: "Facebook",
     label: "FACEBOOK",
-    url: "", // TODO: Add official RoomLifter Facebook URL
+    url: "https://www.facebook.com/roomlifter/",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true">
         <path d="M13.5 21v-8.1h2.7l.4-3.1h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.6v3.1h2.7V21h3.2z" />
@@ -63,7 +63,7 @@ const SOCIAL_ITEMS: SocialItem[] = [
     id: "linkedin",
     name: "LinkedIn",
     label: "CONNECT",
-    url: "", // TODO: Add official RoomLifter LinkedIn URL
+    url: "https://www.linkedin.com/company/roomlifter/",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true">
         <path d="M6.9 8.6v11H3.4v-11h3.5zM5.2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm15.4 9.7v6.4h-3.5v-5.9c0-1.5-.5-2.5-1.9-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9v6.1H9.7v-11h3.4v1.5c.5-.7 1.3-1.7 3.2-1.7 2.4 0 4.3 1.5 4.3 4.8z" />

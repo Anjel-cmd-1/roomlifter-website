@@ -145,7 +145,7 @@ export function FoodPosWalkthrough() {
           </span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0E2D5E] dark:text-white sm:text-4xl">
             Explore the{" "}
-            <span className="text-[#12558B] dark:text-[#F3B639]">FoodPOS Operations Suite</span>
+            <span className="text-[#12558B] dark:text-[#F3B639]">POS Operations Suite</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#45495E] dark:text-[#E0E3E7] sm:text-base">
             See how RoomLifter connects your restaurant tables, kitchen line, guest bedrooms, and

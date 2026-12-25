@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     }
 
     if (type === "DEMO") {
-      if (!phone?.trim() || !hotelName?.trim() || !propertyType?.trim() || !location?.trim()) {
+      if (!phone?.trim() || !hotelName?.trim() || !location?.trim()) {
         return NextResponse.json({ error: "Please complete all required demo fields." }, { status: 400 });
       }
     }

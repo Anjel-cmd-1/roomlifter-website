@@ -318,7 +318,7 @@ export function PricingPageClient() {
             />
 
             <div className="overflow-hidden rounded-[21px] bg-white transition-all duration-200 dark:bg-[#0E2D5E]">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#C41E2A] px-6 pb-4 pt-8 text-white dark:bg-[#9E1822] sm:px-8 sm:pb-5 sm:pt-12">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#C41E2A] px-6 pb-4 pt-9 text-white dark:bg-[#9E1822] sm:px-8 sm:pb-5 sm:pt-14">
             <div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#F7D481]">
                 {activeCalc.tier.category}
@@ -386,10 +386,6 @@ export function PricingPageClient() {
                 <div className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-[#12558B] dark:text-[#F3B639]" />
                   Core PMS, Housekeeping, Folio &amp; GST Billing
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-[#12558B] dark:text-[#F3B639]" />
-                  SiteMinder &amp; RateTiger Integration Ready
                 </div>
               </div>
 

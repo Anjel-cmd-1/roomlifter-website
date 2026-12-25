@@ -20,7 +20,7 @@ export function Footer() {
               <li><Link href="/features/housekeeping" className="hover:text-white">Housekeeping</Link></li>
               <li><Link href="/features/night-audit-reports" className="hover:text-white">Night Audit &amp; Reports</Link></li>
               <li><Link href="/features/multi-property-crs" className="hover:text-white">Multi-Property CRS</Link></li>
-              <li><Link href="/features/native-foodpos" className="hover:text-white">Native FoodPOS</Link></li>
+              <li><Link href="/features/native-foodpos" className="hover:text-white">POS</Link></li>
               <li><Link href="/features/foodpos#kot" className="hover:text-white">Multi-Kitchen KOT</Link></li>
               <li><Link href="/features/foodpos#qr-dining" className="hover:text-white">In-Room Dining</Link></li>
               <li><Link href="/features/foodpos#inventory" className="hover:text-white">Recipe &amp; Inventory</Link></li>
